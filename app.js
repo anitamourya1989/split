@@ -35,7 +35,7 @@ function el(tag, props = {}, ...children) {
 }
 
 const removeButton = (label, onclick) =>
-  el('button', { type: 'button', className: 'remove', ariaLabel: `Remove ${label}`, onclick }, 'Remove');
+  el('button', { type: 'button', className: 'remove', title: `Remove ${label}`, ariaLabel: `Remove ${label}`, onclick });
 
 const row = (text, amount, className = '') => [
   el('span', { className: 'text' }, ...text),
