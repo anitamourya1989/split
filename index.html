@@ -11,54 +11,81 @@
   <main>
     <h1>Split the bill</h1>
 
-    <section>
-      <h2>People</h2>
-      <form id="person-form" class="row">
-        <input id="person-name" aria-label="Name" placeholder="Name, e.g. Priya" maxlength="40" required>
-        <button>Add person</button>
-      </form>
-      <ul id="people" class="chips"></ul>
-    </section>
-
-    <section>
-      <h2>Add a bill</h2>
-      <form id="bill-form">
-        <label>What was it for?
-          <input id="bill-title" placeholder="Dinner" maxlength="60" required>
-        </label>
-        <div class="row">
-          <label>Amount (₹)
-            <input id="bill-amount" inputmode="decimal" placeholder="1,250.50" required>
-          </label>
-          <label>Paid by
-            <select id="bill-payer" required></select>
-          </label>
-        </div>
-        <fieldset>
-          <legend>Split equally between</legend>
-          <div id="bill-sharers" class="chips"></div>
-        </fieldset>
-        <button id="bill-submit">Add bill</button>
-      </form>
-    </section>
-
     <p id="message" role="alert"></p>
 
-    <section>
-      <h2>Bills</h2>
-      <ul id="bills" class="list"></ul>
-      <p class="total">Total <strong id="total"></strong></p>
-    </section>
+    <div class="columns">
+      <div class="column">
+        <section>
+          <h2>People</h2>
+          <form id="person-form" class="row">
+            <input id="person-name" aria-label="Name" placeholder="Name, e.g. Priya" maxlength="40" required>
+            <button>Add person</button>
+          </form>
+          <ul id="people" class="chips"></ul>
+        </section>
 
-    <section>
-      <h2>Balances</h2>
-      <ul id="balances" class="list"></ul>
-    </section>
+        <section>
+          <h2>Add a bill</h2>
+          <form id="bill-form">
+            <label>What was it for?
+              <input id="bill-title" placeholder="Dinner" maxlength="60" required>
+            </label>
+            <div class="row">
+              <label>Amount (₹)
+                <input id="bill-amount" inputmode="decimal" placeholder="1,250.50" required>
+              </label>
+              <label>Paid by
+                <select id="bill-payer" required></select>
+              </label>
+            </div>
+            <fieldset>
+              <legend>Split equally between</legend>
+              <div id="bill-sharers" class="chips"></div>
+            </fieldset>
+            <button id="bill-submit">Add bill</button>
+          </form>
+        </section>
 
-    <section>
-      <h2>Who pays whom</h2>
-      <ul id="payments" class="list"></ul>
-    </section>
+        <section>
+          <h2>Pay as one</h2>
+          <p class="hint">Link people who share money, like a husband and wife. Each still has their own share of a bill, but they settle up together.</p>
+          <form id="group-form">
+            <label>Relationship
+              <select id="group-relation">
+                <option data-pair>Husband and wife</option>
+                <option data-pair>Partners</option>
+                <option>Family</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <fieldset>
+              <legend>Who pays together?</legend>
+              <div id="group-members" class="chips"></div>
+            </fieldset>
+            <button id="group-submit">Link people</button>
+          </form>
+          <ul id="groups" class="list"></ul>
+        </section>
+      </div>
+
+      <div class="column">
+        <section>
+          <h2>Who pays whom</h2>
+          <ul id="payments" class="list"></ul>
+        </section>
+
+        <section>
+          <h2>Balances</h2>
+          <ul id="balances" class="list"></ul>
+        </section>
+
+        <section>
+          <h2>Bills</h2>
+          <ul id="bills" class="list"></ul>
+          <p class="total">Total <strong id="total"></strong></p>
+        </section>
+      </div>
+    </div>
   </main>
   <script type="module" src="app.js"></script>
 </body>

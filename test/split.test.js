@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { formatINR, getBalances, parseRupees, settle, splitEqually } from '../split.js';
+import { combineGroups, formatINR, getBalances, parseRupees, settle, splitEqually } from '../split.js';
 
 test('formats with Indian digit grouping', () => {
   assert.equal(formatINR(12345650), '₹1,23,456.50');
@@ -33,4 +33,20 @@ test('balances and payments across several bills', () => {
 test('payer can be outside the split', () => {
   const balances = getBalances(['A', 'B'], [{ amount: 500, paidBy: 'A', sharedBy: ['B'] }]);
   assert.deepEqual(settle(balances), [{ from: 'B', to: 'A', amount: 500 }]);
+});
+
+test('a linked couple settles as one', () => {
+  const people = ['Om', 'Rohan', 'Anita'];
+  const balances = getBalances(people, [
+    { amount: 90000, paidBy: 'Rohan', sharedBy: people },
+    { amount: 30000, paidBy: 'Om', sharedBy: people },
+  ]);
+  const combined = combineGroups(balances, [{ relation: 'Husband and wife', members: ['Om', 'Anita'] }]);
+  assert.deepEqual(combined, [['Om & Anita', -50000], ['Rohan', 50000]]);
+  assert.deepEqual(settle(combined), [{ from: 'Om & Anita', to: 'Rohan', amount: 50000 }]);
+});
+
+test('debts inside a group need no payment', () => {
+  const balances = getBalances(['Om', 'Anita'], [{ amount: 1000, paidBy: 'Om', sharedBy: ['Om', 'Anita'] }]);
+  assert.deepEqual(settle(combineGroups(balances, [{ members: ['Om', 'Anita'] }])), []);
 });

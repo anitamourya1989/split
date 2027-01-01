@@ -32,6 +32,26 @@ export function getBalances(people, expenses) {
   return balances;
 }
 
+export const groupLabel = (members) =>
+  members.length > 2 ? `${members.slice(0, -1).join(', ')} & ${members.at(-1)}` : members.join(' & ');
+
+/** Merge each group's balances into one [label, amount] entry, placed where its first member was. */
+export function combineGroups(balances, groups) {
+  const entries = [];
+  const done = new Set();
+  for (const [name, amount] of balances) {
+    if (done.has(name)) continue;
+    const group = groups.find(({ members }) => members.includes(name));
+    if (!group) {
+      entries.push([name, amount]);
+      continue;
+    }
+    group.members.forEach((member) => done.add(member));
+    entries.push([groupLabel(group.members), group.members.reduce((sum, member) => sum + balances.get(member), 0)]);
+  }
+  return entries;
+}
+
 /** Payments that clear every balance, matching the largest debts and credits first. */
 export function settle(balances) {
   const debtors = [];
