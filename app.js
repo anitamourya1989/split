@@ -197,6 +197,9 @@ $('share-form').addEventListener('submit', async (event) => {
   } catch {
     copied = document.execCommand('copy'); // The clipboard API needs https, which a home network lacks.
   }
+  if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+    say('This link only opens on this computer. To share it, start the app with "npm run share" and open the network address it prints.');
+  }
   $('copy').textContent = copied ? 'Copied' : 'Press Ctrl+C';
   setTimeout(() => { $('copy').textContent = 'Copy link'; }, 2000);
 });
@@ -280,7 +283,6 @@ function openHome() {
 async function openSplit() {
   $('home-link').hidden = false;
   $('share-link').value = location.origin + location.pathname;
-  $('local-hint').hidden = !['localhost', '127.0.0.1'].includes(location.hostname);
   const others = recent().filter(({ id }) => id !== splitId);
   try {
     accept(await request(`/api/splits/${splitId}`));

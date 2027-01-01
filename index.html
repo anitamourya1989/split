@@ -54,18 +54,21 @@
     </div>
 
     <div id="split-view" hidden>
-    <section class="top">
-      <div>
+    <div class="columns top">
+      <section>
+        <h2>You</h2>
         <p class="hint">You are <strong id="me"></strong> <button id="change-me" type="button" class="link">Not you?</button></p>
         <ul id="my-summary"></ul>
-      </div>
-      <form id="share-form">
-        <label>Share this link so others can join
-          <span class="share"><input id="share-link" readonly><button id="copy">Copy link</button></span>
-        </label>
-        <p id="local-hint" class="hint" hidden>This address only opens on this computer. To share it, start the app with <code>npm run share</code> and open the network address it prints.</p>
-      </form>
-    </section>
+      </section>
+      <section>
+        <h2>Share this split</h2>
+        <p class="hint">Anyone with this link can join and add bills.</p>
+        <form id="share-form" class="row">
+          <input id="share-link" aria-label="Link to this split" readonly>
+          <button id="copy">Copy link</button>
+        </form>
+      </section>
+    </div>
     <div class="columns">
       <div class="column">
         <section>
