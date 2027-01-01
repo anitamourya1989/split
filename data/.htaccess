@@ -1,0 +1,2 @@
+# XAMPP serves this folder; saved splits must not be readable through Apache.
+Require all denied

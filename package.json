@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
+    "share": "node server.js --lan",
     "test": "node --test"
   },
   "engines": {

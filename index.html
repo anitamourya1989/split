@@ -5,14 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Split the bill</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <main>
-    <h1>Split the bill</h1>
+    <header>
+      <h1 id="title">Split the bill</h1>
+      <a id="home-link" href="/" hidden>All splits</a>
+    </header>
 
     <p id="message" role="alert"></p>
 
+    <div id="home-view" class="narrow" hidden>
+      <section>
+        <h2>New split</h2>
+        <form id="create-form" class="stack">
+          <label>What is it for?
+            <input id="split-name" placeholder="Goa trip" maxlength="60" required>
+          </label>
+          <label>Your name
+            <input id="creator-name" placeholder="Priya" maxlength="40" autocomplete="given-name" required>
+          </label>
+          <label id="import-option" class="check" hidden>
+            <input id="import-old" type="checkbox" checked>
+            <span id="import-text"></span>
+          </label>
+          <button>Create split</button>
+        </form>
+      </section>
+      <section>
+        <h2>Your splits</h2>
+        <ul id="recent" class="list"></ul>
+      </section>
+    </div>
+
+    <div id="who-view" class="narrow" hidden>
+      <section>
+        <h2>Who are you?</h2>
+        <p class="hint">Choose your name to see what you owe or get back.</p>
+        <div id="who-people" class="chips"></div>
+        <form id="join-form" class="stack">
+          <label>Not on the list? Add yourself
+            <input id="join-name" placeholder="Your name" maxlength="40" autocomplete="given-name" required>
+          </label>
+          <button>Join split</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="split-view" hidden>
+    <section class="top">
+      <div>
+        <p class="hint">You are <strong id="me"></strong> <button id="change-me" type="button" class="link">Not you?</button></p>
+        <ul id="my-summary"></ul>
+      </div>
+      <form id="share-form">
+        <label>Share this link so others can join
+          <span class="share"><input id="share-link" readonly><button id="copy">Copy link</button></span>
+        </label>
+        <p id="local-hint" class="hint" hidden>This address only opens on this computer. To share it, start the app with <code>npm run share</code> and open the network address it prints.</p>
+      </form>
+    </section>
     <div class="columns">
       <div class="column">
         <section>
@@ -86,7 +139,8 @@
         </section>
       </div>
     </div>
+    </div>
   </main>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>
