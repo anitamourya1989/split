@@ -1,0 +1,14 @@
+{
+  "name": "split",
+  "version": "1.0.0",
+  "description": "Split bills between named people in INR",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

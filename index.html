@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Split the bill</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Split the bill</h1>
+
+    <section>
+      <h2>People</h2>
+      <form id="person-form" class="row">
+        <input id="person-name" aria-label="Name" placeholder="Name, e.g. Priya" maxlength="40" required>
+        <button>Add person</button>
+      </form>
+      <ul id="people" class="chips"></ul>
+    </section>
+
+    <section>
+      <h2>Add a bill</h2>
+      <form id="bill-form">
+        <label>What was it for?
+          <input id="bill-title" placeholder="Dinner" maxlength="60" required>
+        </label>
+        <div class="row">
+          <label>Amount (₹)
+            <input id="bill-amount" inputmode="decimal" placeholder="1,250.50" required>
+          </label>
+          <label>Paid by
+            <select id="bill-payer" required></select>
+          </label>
+        </div>
+        <fieldset>
+          <legend>Split equally between</legend>
+          <div id="bill-sharers" class="chips"></div>
+        </fieldset>
+        <button id="bill-submit">Add bill</button>
+      </form>
+    </section>
+
+    <p id="message" role="alert"></p>
+
+    <section>
+      <h2>Bills</h2>
+      <ul id="bills" class="list"></ul>
+      <p class="total">Total <strong id="total"></strong></p>
+    </section>
+
+    <section>
+      <h2>Balances</h2>
+      <ul id="balances" class="list"></ul>
+    </section>
+
+    <section>
+      <h2>Who pays whom</h2>
+      <ul id="payments" class="list"></ul>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
